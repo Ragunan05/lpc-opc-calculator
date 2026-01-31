@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LPC & OPC Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        .card {
+            max-width: 420px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #004999;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #eef3f7;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>✈️ LPC / OPC Calculator</h2>
+
+    <label>Last LPC Done Date</label>
+    <input type="date" id="lpcDate">
+
+    <label>Current LPC Expiry Date</label>
+    <input type="date" id="expiryDate">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function addMonths(date, months) {
+    let d = new Date(date);
+    d.setMonth(d.getMonth() + months);
+    return d;
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString('en-GB');
+}
+
+function calculate() {
+    const lpcDone = new Date(document.getElementById("lpcDate").value);
+    const currentExpiry = new Date(document.getElementById("expiryDate").value);
+
+    if (isNaN(lpcDone) || isNaN(currentExpiry)) {
+        document.getElementById("output").innerHTML = "❗ Please enter both dates.";
+        return;
+    }
+
+    const opcEarliest = addMonths(lpcDone, 4);
+    const opcLatest = addMonths(currentExpiry, -6);
+
+    document.getElementById("output").innerHTML = `
+        <b>Next LPC Expiry:</b><br>
+        ${formatDate(currentExpiry)} (23:59 hrs)<br><br>
+
+        <b>OPC Window:</b><br>
+        ${formatDate(opcEarliest)} ➜ ${formatDate(opcLatest)}
+    `;
+}
+</script>
+
+</body>
+</html>
